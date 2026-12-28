@@ -124,7 +124,7 @@ sudo apt-get install -y fonts-dejavu-core
 
 ```bash
 # Copy the app
-cp main.py /opt/epaper-app/main.py
+cp -r main.py img /opt/epaper-app/
 
 # Install and enable the systemd service
 cp epaper-app.service /etc/systemd/system/
@@ -138,7 +138,7 @@ systemctl enable --now epaper-app
 # Post a test message
 curl -X POST http://<IP>:8090/api/message \
   -H 'Content-Type: application/json' \
-  -d '{"header":"Hello World","body":"First message!"}'
+  -d '{"sender":"me","header":"Hello World","body":"First message!"}'
 
 # Open in browser
 # http://<IP>:8090/          — landing page with API links
